@@ -493,3 +493,4 @@ crash.log
 # Secrets
 .env
 *.pem
+.venv/
