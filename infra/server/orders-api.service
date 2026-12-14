@@ -1,0 +1,20 @@
+[Unit]
+Description=orders-api (Flask on Gunicorn)
+After=network.target
+
+[Service]
+User=ordersapi
+Group=ordersapi
+WorkingDirectory=/opt/orders-api
+ExecStart=/opt/orders-api/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    --timeout 30 \
+    --access-logfile /var/log/orders-api/access.log \
+    --error-logfile /var/log/orders-api/error.log \
+    app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
