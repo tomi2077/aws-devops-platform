@@ -1,0 +1,15 @@
+[Unit]
+Description=OrdersApi .NET service
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/ordersapi
+ExecStart=/usr/bin/dotnet /opt/ordersapi/OrdersApi.dll
+User=ordersapi
+Restart=on-failure
+RestartSec=5
+Environment=ASPNETCORE_URLS=http://0.0.0.0:5000
+Environment=ASPNETCORE_ENVIRONMENT=Production
+
+[Install]
+WantedBy=multi-user.target
